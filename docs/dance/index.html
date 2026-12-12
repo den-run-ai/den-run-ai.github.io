@@ -60,7 +60,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .skip svg{width:17px;height:17px;fill:currentColor}
 .skip:active{background:var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tab{position:relative;flex:1 1 17%;min-width:0;font:700 13px/1.1 var(--body);color:var(--muted);background:transparent;border:0;border-bottom:3px solid var(--line);min-height:34px;padding:4px 2px;cursor:pointer}
+.tab{position:relative;flex:1 1 17%;min-width:max-content;font:700 13px/1.1 var(--body);color:var(--muted);background:transparent;border:0;border-bottom:3px solid var(--line);min-height:34px;padding:4px 2px;cursor:pointer}
 .tab[aria-pressed="true"]{color:var(--paper);border-bottom-color:var(--coral)}
 .styles,.moves{transform-origin:50% 0}
 .flip{animation:flip .28s ease-out}
@@ -74,7 +74,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .moves{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:34px;gap:6px;min-height:74px}
 .pill,.chip,.btn{position:relative;font:600 13px/1.1 var(--body);color:var(--paper);background:var(--deck);border:2px solid var(--line);cursor:pointer;padding:6px 4px}
 .pill,.chip{font-size:12px;padding:4px 2px}
-.pill{flex:1 1 auto;min-width:0;padding:4px 6px;white-space:nowrap;border-radius:999px;min-height:32px;background:transparent}
+.pill{flex:1 1 auto;min-width:min-content;padding:4px 6px;white-space:normal;border-radius:999px;min-height:32px;background:transparent}
 .pill[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04201D}
 .chip{border-radius:10px;min-height:34px}
 .chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#221300}
@@ -90,17 +90,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
 @media (min-width:640px) and (min-height:541px){
   .moves{grid-template-columns:repeat(10,1fr);min-height:34px}
-  .tab{flex:1 1 0;min-width:max-content}
+  .tab{flex:1 1 0}
 }
 @media (max-width:379px), (max-height:540px) and (max-width:779px){
   .tab{font-size:12.5px}
+  .tempo,.row .btn{font-size:12px}
+  .row,.tempo{gap:4px}
+  .row .btn{padding-inline:6px}
   .pill{font-size:11px;padding:4px}
   .chip{font-size:11.5px}
 }
 @media (max-width:359px), (max-height:540px) and (max-width:749px){
   .deck{padding-inline:10px}
-  .row,.tempo{gap:4px}
-  .row .btn{padding-inline:8px}
   .tab{font-size:11.5px}
   .pill{font-size:10.5px;padding:4px 2px}
 }

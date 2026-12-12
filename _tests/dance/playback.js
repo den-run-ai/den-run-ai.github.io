@@ -199,6 +199,26 @@ async function playback(browser, file){
     assert.equal(result.move, target);
     assert(result.maxHead < 30 && result.maxAnkle < 50, 'abrupt entry ' + JSON.stringify(result));
   }
+  // Play a whole Auto DJ rotation at ten rendered frames per second. The audio
+  // timer still fires between frames, including during both accelerating styles.
+  await fresh('#start');
+  const rotation = await page.evaluate(() => {
+    const count = ceoDanceLab.styles().length, seen = new Set();
+    let state;
+    for (let i = 0; i < count * 400; i++){
+      sim.run(3,40,false);
+      state = sim.run(1,40);
+      seen.add(state.style);
+      if (![state.beat, ...state.head, ...state.ankles.flat()].every(Number.isFinite)) throw new Error('Invalid pose in ' + state.style);
+      if (state.beat >= 4 + count * 32) break;
+    }
+    const continuous = sim.steps.every((s,i) => s.n === i && (!i || s.t > sim.steps[i-1].t));
+    return { count, played: seen.size, last: state.style, continuous, steps: sim.steps.length };
+  });
+  assert.equal(rotation.played, rotation.count);
+  assert.equal(rotation.last, 'house');
+  assert(rotation.continuous && rotation.steps >= 16 + 128 * rotation.count, 'gap or overlap in full Auto DJ rotation');
+
   for (const move of ['worm', 'leap']){
     await fresh('[data-move=' + move + ']');
     await page.evaluate(() => sim.tempo(120));

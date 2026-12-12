@@ -28,7 +28,7 @@ This folder starts with an underscore so that Quarto leaves it out of the site.
 Run `node _tests/dance/playback.js` for a quick pass. The full command above runs it first. A failure stops the run before any baseline write. Keep the checked-in source and published HTML identical.
 
 - The real page runs with fallback fonts at eight viewport sizes. Each program is checked with both sound labels. Keyboard and touch tests start, pause, mute, resize and resume the show. A separate load tests the visual fallback without Web Audio.
-- An in-memory copy uses a controlled clock. The test records actual note scheduling, frame timing, projected knee and ankle positions, and control state. It checks the count-in, automatic and manual tempo, a transition without animation frames, focus, Encore, and selected move changes. The observer never ships in the page.
+- An in-memory copy uses a controlled clock. The test records actual note scheduling, frame timing, projected knee and ankle positions, and control state. It checks the count-in, automatic and manual tempo, a transition without animation frames, a full Auto DJ rotation, focus, Encore, and selected move changes. The observer never ships in the page.
 - The numeric checks reject missing or non-finite measurements, malformed pictures and a missing baseline. Only an explicit `--update` can initialize a missing baseline. A failed check leaves the baseline intact.
 
 ## What it checks
