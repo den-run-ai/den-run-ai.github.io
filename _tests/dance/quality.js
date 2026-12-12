@@ -5,6 +5,7 @@
   const SR = 22050, HOP = 110, FT = HOP / SR;                 // sound is looked at every 5 ms
   const PER = 24;                                             // and movement 24 times a beat
   const WJ = [1, 1, 1.5, 1, 1, .5, .5, 1, 1];                 // how much each joint counts toward "how much is he moving": head, chest, hips, hands, elbows, feet
+  const CLEAR = [20, 12, 10, 5, 5, 5, 5, 6, 6];               // height above the floor for those same nine joint centres
   const mean = a => { let s = 0; for (const v of a) s += v; return a.length ? s / a.length : 0; };
   const pct = (a, q) => { const b = Float64Array.from(a).sort(); return b.length ? b[Math.min(b.length - 1, Math.floor(q * b.length))] : 0; };
   const corr = (a, b) => { const ma = mean(a), mb = mean(b); let n = 0, da = 0, db = 0; for (let i = 0; i < a.length; i++){ n += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; } return da && db ? n / Math.sqrt(da * db) : 0; };
@@ -103,7 +104,7 @@
       for (let j = 0; j < 9; j++){ x0 = Math.min(x0, r[2 * j]); x1 = Math.max(x1, r[2 * j]); y0 = Math.min(y0, r[2 * j + 1]); y1 = Math.max(y1, r[2 * j + 1]); }
       box += (x1 - x0) * (y1 - y0) / n; reach.push(Math.max(Math.hypot(r[6] - r[2], r[7] - r[3]), Math.hypot(r[8] - r[2], r[9] - r[3])));
       if (r[7] > r[1] || r[9] > r[1]) up += 1 / n;
-      low = Math.min(low, r[1] - 20, r[5] - 10, r[7] - 5, r[9] - 5, r[15] - 6, r[17] - 6);                 // head, hips, hands and feet, each less its own thickness: below zero is through the floor
+      for (let j = 0; j < CLEAR.length; j++) low = Math.min(low, r[2 * j + 1] - CLEAR[j]);
       if (i) for (const f of [14, 16]) if (r[f + 1] < 9 && J[i - 1][f + 1] < 9){ grounded++; if (Math.abs(r[f] - J[i - 1][f]) * PER > 30) skate++; }   // a foot on the floor that is sliding (the "foot skating ratio" of the motion-synthesis papers)
     }
     // how many different shapes he makes: the poses on each half beat, grouped when all joints are within about a hand's width
