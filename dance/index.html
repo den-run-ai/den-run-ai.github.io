@@ -36,9 +36,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .go svg{width:32px;height:32px;margin-left:5px;fill:#2A0B14}
 .go:active{transform:translate(-50%,3px);box-shadow:0 2px 0 #A92C3A}
 .hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);margin:0;font-size:12px;font-weight:600;color:var(--paper);background:rgba(15,9,32,.74);padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.cue{color:var(--aqua);font-weight:700;max-width:95%;white-space:normal;text-align:center}
 .hint.warn{background:var(--coral);color:#2A0B14}
-.mini{position:absolute;top:8px;right:8px;font:600 12px/1 var(--body);color:var(--muted);background:rgba(15,9,32,.74);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.mini{position:absolute;top:8px;right:8px;font:600 12px/1 var(--body);min-height:36px;min-width:74px;color:var(--paper);background:rgba(15,9,32,.74);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
 .mini:disabled{opacity:.6;cursor:default}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .report{position:absolute;inset:8px;z-index:2;display:flex;flex-direction:column;gap:8px;padding:14px;border:2px solid var(--line);border-radius:12px;background:rgba(15,9,32,.96);font-size:13px;line-height:1.4;overflow:auto}
 .report h2{font-family:var(--display);font-weight:400;font-size:18px;margin:0;color:var(--sun)}
 .report .sum{margin:0;font-weight:700}
@@ -58,18 +60,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .skip svg{width:17px;height:17px;fill:currentColor}
 .skip:active{background:var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tab{position:relative;flex:1 1 17%;min-width:0;font:700 13px/1.1 var(--body);color:var(--muted);background:transparent;border:0;border-bottom:3px solid var(--line);min-height:34px;padding:4px 2px;cursor:pointer}
+.tab{position:relative;flex:1 1 17%;min-width:max-content;font:700 13px/1.1 var(--body);color:var(--muted);background:transparent;border:0;border-bottom:3px solid var(--line);min-height:34px;padding:4px 2px;cursor:pointer}
 .tab[aria-pressed="true"]{color:var(--paper);border-bottom-color:var(--coral)}
 .styles,.moves{transform-origin:50% 0}
 .flip{animation:flip .28s ease-out}
 @keyframes flip{from{transform:perspective(520px) rotateX(-80deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){ .flip{animation:none} }
-@media (max-height:680px){ .stage{min-height:240px} }
+@media (max-height:680px){
+  .app{min-height:0}
+  .stage{min-height:216px}
+}
 .styles{display:flex;gap:6px;min-height:32px}
 .moves{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:34px;gap:6px;min-height:74px}
 .pill,.chip,.btn{position:relative;font:600 13px/1.1 var(--body);color:var(--paper);background:var(--deck);border:2px solid var(--line);cursor:pointer;padding:6px 4px}
 .pill,.chip{font-size:12px;padding:4px 2px}
-.pill{flex:1 1 auto;min-width:0;padding:4px 6px;white-space:nowrap;border-radius:999px;min-height:32px;background:transparent}
+.pill{flex:1 1 auto;min-width:min-content;padding:4px 6px;white-space:normal;border-radius:999px;min-height:32px;background:transparent}
 .pill[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04201D}
 .chip{border-radius:10px;min-height:34px}
 .chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#221300}
@@ -83,18 +88,28 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .tempo output{color:var(--paper);font-variant-numeric:tabular-nums;min-width:3ch}
 .tempo input{flex:1 1 auto;min-width:60px;accent-color:var(--sun)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
-@media (min-width:640px){
+@media (min-width:640px) and (min-height:541px){
   .moves{grid-template-columns:repeat(10,1fr);min-height:34px}
   .tab{flex:1 1 0}
 }
-@media (max-width:379px){
+@media (max-width:379px), (max-height:540px) and (max-width:779px){
   .tab{font-size:12.5px}
+  .tempo,.row .btn{font-size:12px}
+  .row,.tempo{gap:4px}
+  .row .btn{padding-inline:6px}
   .pill{font-size:11px;padding:4px}
   .chip{font-size:11.5px}
 }
-@media (max-width:339px){
+@media (max-width:359px), (max-height:540px) and (max-width:749px){
+  .deck{padding-inline:10px}
   .tab{font-size:11.5px}
   .pill{font-size:10.5px;padding:4px 2px}
+}
+/* Keep the stage and cue buttons in view together on landscape phones. */
+@media (min-width:540px) and (max-height:540px){
+  .app{flex-direction:row;min-height:308px}
+  .stage{margin:10px 0 10px 10px;min-width:0}
+  .deck{flex:0 0 clamp(320px,48%,420px);align-self:center;min-width:0}
 }
 </style>
 </head>
@@ -104,6 +119,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-o
     <canvas id="cv" role="img" aria-label="A cartoon man in a coral suit and yellow tie on a concert stage. He hops up from the side step and dances."></canvas>
     <div class="hud"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
     <button id="start" class="go" type="button" aria-label="Start the show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+    <button id="pause" class="mini" type="button" hidden>Pause</button>
+    <span id="playing" role="status" class="sr-only"></span>
+    <p id="cue" class="hint cue" aria-hidden="true" hidden></p>
     <p id="hint" class="hint warn" hidden>Tap anywhere to turn the sound on</p>
     <button id="test" class="mini" type="button" aria-label="Run the self-test" hidden>Test</button>
     <div id="report" class="report" role="dialog" aria-labelledby="reportTitle" hidden>
@@ -273,8 +291,9 @@ const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${
 
 /* ---------- sizing: a 400-unit-wide virtual scene, centred, background bleeds to the edges ---------- */
 const VW = 400;
-let cw = 1, ch = 1, dpr = 1, S = 1, ox = 0, VH = 470, X0 = 0, X1 = 400, FLOOR = 330;
+let resized = false, cw = 1, ch = 1, dpr = 1, S = 1, ox = 0, VH = 470, X0 = 0, X1 = 400, FLOOR = 330;
 function resize(){
+  resized = true;
   const r = cv.getBoundingClientRect();
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   cw = Math.max(1, r.width); ch = Math.max(1, r.height);
@@ -390,11 +409,13 @@ const LABEL = { bounce:'Bounce', disco:'Point', jump:'Hands up', wave:'Wave', ro
 const KINDS = ['spin', 'clap', 'drop', 'point'];
 
 const STEPX = 70, STEPDROP = 40, STAGE_L = 118, CX = 200, DROP = 4;
+let paused = false, manualTempo = false, clockTime = null, wallTime = 0, timer = null;
 let started = false, beat = 0, bpm = 126, idleT = 0, lastT = 0;
 // Beats below are counted from the moment he lands. A section is 32 beats and ends in a build and a drop.
 let sec = { start: 0, style: 'house' }, next = { at: 32, style: 'techno', build: 4, riser: false };
 let autoDJ = true, pickedStyle = 'auto', phraseBase = 0;
 let mode = 'auto', manualMove = 'bounce', sw = null, swCount = 0, moveName = 'bounce', phase = 'idle';
+let moveStart = 2;                               // beat since landing at which the current move starts, after the two-beat entrance pose
 let mix = { t0: 0, base: 0 };                     // Auto mix: the beat in the section its eight-beat phrases count from, and how far along the list a skip has pushed it
 let introFrom = { x: STEPX, level: STEPDROP };
 const anchor = { x: STEPX, level: STEPDROP, lift: 0 };
@@ -1297,7 +1318,9 @@ function targetPose(){
       if (mode === 'auto'){
         const list = AUTO_MOVES[sec.style], ph = Math.floor((rel - mix.t0) / 8), inPh = rel - mix.t0 - ph * 8;
         const at = autoIndex(ph);
-        moveName = list[at % list.length];
+        const selected = list[at % list.length];
+        if (selected !== moveName) moveStart = Math.floor(lb);
+        moveName = selected;
         if (sw) trans = { q: (lb - sw.start) / (sw.at - sw.start), kind: sw.kind, par: sw.par };
         else if (inPh >= 7 && list[(at + 1) % list.length] !== moveName) trans = { q: inPh - 7, kind: KINDS[(phraseBase + ph) % KINDS.length], par: ph % 2 === 1 };
       } else {
@@ -1305,7 +1328,7 @@ function targetPose(){
         if (sw) trans = { q: (lb - sw.start) / (sw.at - sw.start), kind: sw.kind, par: sw.par };
       }
       if (trans){ phase = 'trans'; TRANS[trans.kind](clamp(trans.q, 0, 1), p, trans.par); }
-      else { phase = 'move'; tx = MOVES[moveName](rel, p) || 0; }
+      else { phase = 'move'; tx = MOVES[moveName](lb - moveStart, p) || 0; }
       if (sec.start > 0 && rel < .5){ phase = 'drop'; star(p, Math.cos(PI * rel)); }
       else if (sec.start > 0 && rel < 1){ const sq = 1 - easeOut((rel - .5) / .4); p.sy *= 1 - .16 * sq; p.sx *= 1 + .1 * sq; p.y -= 10 * sq; }
     }
@@ -1360,16 +1383,18 @@ function drawBackdrop(b, t, cols){
   ctx.strokeStyle = '#3B2866'; ctx.lineWidth = 2; rr(wx, wy, ww, wh, 10); ctx.stroke();
 
   if (started && beat >= DROP){                    // the screen names what is playing: the music, and under it the dance
-    const glow = .5 + .3 * dip(b);
+    const glow = reduce ? .95 : .82 + .18 * dip(b);
+    const size = clamp(13 / S, 13, 20);          // keep the wall legible when the stage shrinks
+    const titleY = wy + 30 - (size - 13) * 2;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillStyle = hexA(C.paper, glow);
-    ctx.font = '13px "Bowlby One","Arial Black",Impact,sans-serif';
-    ctx.fillText(STYLES[sec.style].wall, 200, wy + 30);
+    ctx.font = size + 'px "Bowlby One","Arial Black",Impact,sans-serif';
+    ctx.fillText(STYLES[sec.style].wall, 200, titleY, 252);
     const dance = LABEL[moveName].toUpperCase();
     if ((phase === 'move' || phase === 'trans' || phase === 'drop') && dance !== STYLES[sec.style].wall){   // no echo when the dance shares the music's name
-      ctx.fillStyle = hexA(C.paper, glow * .75);
-      ctx.font = '10px "Bowlby One","Arial Black",Impact,sans-serif';
-      ctx.fillText(dance, 200, wy + 49);
+      ctx.fillStyle = hexA(C.sun, glow);
+      ctx.font = (size * .85) + 'px "Bowlby One","Arial Black",Impact,sans-serif';
+      ctx.fillText(dance, 200, titleY + size + 6, 245);
     }
   }
 
@@ -1408,24 +1433,28 @@ function drawFollowSpot(bx, by){
 }
 
 function drawStage(b, cols){
+  // Slide the deck over the side step during the hop, and uncover it on the encore.
+  // Travelling moves can place a supporting foot well left of the dancer's centre.
+  const wing = !started ? 0 : b < 1 && introFrom.level === 0 ? 1 - ease(b) : ease(clamp(b - 3, 0, 1));
+  const left = STAGE_L * (1 - wing);
   let g = ctx.createLinearGradient(0, FLOOR - 10, 0, FLOOR + 12);
   g.addColorStop(0, '#3A2068'); g.addColorStop(1, '#56309A');
-  ctx.fillStyle = g; ctx.fillRect(STAGE_L, FLOOR - 10, X1 - STAGE_L, 22);
-  ctx.fillStyle = '#160B2E'; ctx.fillRect(STAGE_L, FLOOR + 12, X1 - STAGE_L, VH - FLOOR);
-  const n = Math.ceil((X1 - STAGE_L) / 14);
+  ctx.fillStyle = g; ctx.fillRect(left, FLOOR - 10, X1 - left, 22);
+  ctx.fillStyle = '#160B2E'; ctx.fillRect(left, FLOOR + 12, X1 - left, VH - FLOOR);
+  const n = Math.ceil((X1 - left) / 14);
   for (let i = 0; i < n; i++){
     const on = started ? (i + Math.floor(b * 2)) % 4 === 0 : i % 4 === 0;
     ctx.fillStyle = on ? (i % 8 < 4 ? cols[0] : cols[2]) : 'rgba(142,107,255,.22)';
     ctx.globalAlpha = on ? .55 + .45 * dip(b) : 1;
-    ctx.fillRect(STAGE_L + 6 + i * 14, FLOOR + 18, 9, 4);
+    ctx.fillRect(left + 6 + i * 14, FLOOR + 18, 9, 4);
   }
   ctx.globalAlpha = 1;
   // the side step he waits on
   g = ctx.createLinearGradient(0, FLOOR + STEPDROP - 8, 0, FLOOR + STEPDROP + 10);
   g.addColorStop(0, '#2E1856'); g.addColorStop(1, '#44267C');
-  ctx.fillStyle = g; ctx.fillRect(X0, FLOOR + STEPDROP - 8, STAGE_L - X0, 18);
-  ctx.fillStyle = '#110824'; ctx.fillRect(X0, FLOOR + STEPDROP + 10, STAGE_L - X0, VH - FLOOR);
-  ctx.fillStyle = '#22113F'; ctx.fillRect(STAGE_L, FLOOR - 10, 3, VH - FLOOR + 10);
+  ctx.fillStyle = g; ctx.fillRect(X0, FLOOR + STEPDROP - 8, left - X0, 18);
+  ctx.fillStyle = '#110824'; ctx.fillRect(X0, FLOOR + STEPDROP + 10, left - X0, VH - FLOOR);
+  ctx.fillStyle = '#22113F'; ctx.fillRect(left, FLOOR - 10, 3, VH - FLOOR + 10);
 
   // the lectern he is supposed to be standing at
   const x = 362, y = FLOOR + 2;
@@ -1470,7 +1499,7 @@ const D = { HIP: 80, T: 50, L1: 38, L2: 38, U: 28, F: 26, SCALE: 1.12 };
 const SK = '#C28860', SKD = '#A46C48', HAIR = '#F4C651', HAIRD = '#D9A63A', FADE = '#3A2418', INK = '#2A160E';
 const SUIT = '#FF5D5D', SUITD = '#D8424C', LEGC = '#5B49C9', WHITE = '#FFFDF8', MOUTH = '#4A1E22';
 
-function drawLeg(hx, hy, fx, fy, side, k, dir, lift, z, pt, heel, flat){   // dir: which way the shoe points and how long it looks; flat: turns the shoe back level when the body tips
+function drawLeg(hx, hy, fx, fy, side, k, dir, lift, z, pt, heel, flat, floor){   // dir: which way the shoe points and how long it looks; flat: turns the shoe back level when the body tips
   const dx = fx - hx, dy = fy - hy;
   let d = Math.hypot(dx, dy) || .001;
   const ux = dx / d, uy = dy / d;
@@ -1478,7 +1507,11 @@ function drawLeg(hx, hy, fx, fy, side, k, dir, lift, z, pt, heel, flat){   // di
   const a = d / 2, h = Math.sqrt(Math.max(0, D.L1 * D.L1 - a * a));
   let px = -uy, py = ux;
   if (px * side < 0){ px = -px; py = -py; }      // k: 1 knee out to the side, 0 knee toward the viewer, -1 knee in
-  const kx = hx + ux * a + px * h * k, ky = hy + uy * a + py * h * k;
+  let kx = hx + ux * a + px * h * k, ky = hy + uy * a + py * h * k;
+  // During floorwork the knee can bow past the stage even when both endpoints clear it.
+  // Bring the kneecap back along the stage normal, keeping the hip and ankle fixed.
+  const depth = Math.max(0, floor.x * kx + floor.y * ky + 7.2 - floor.limit);
+  kx -= depth * floor.x; ky -= depth * floor.y;
   const ex = hx + ux * d, ey = hy + uy * d;
   cap(hx, hy, 8.8, kx, ky, 7.2, LEGC); cap(kx, ky, 7.2, ex, ey, 5.6, LEGC);
   ctx.save(); ctx.translate(ex, ey + 2.5 * z);
@@ -1753,10 +1786,13 @@ function drawDancer(p, ax, ay){
   if (rB) hand = drawArm(1, p.rS, p.rE, shR[0], shR[1], yc, ys, p.rF);
 
   const hipL = HP(-9.5, 0, 0), hipR = HP(9.5, 0, 0), ct = Math.cos(p.tilt), st = Math.sin(p.tilt);
+  // Express the floor in the rotated, possibly mirrored local frame of the legs.
+  const down = p.rot + sg * p.tilt, floor = { x: Math.sin(down), y: Math.cos(down) };
+  floor.limit = floor.x * hx + floor.y * (hy - 25) + 6 - sg * hx * st - (hy - 19) * ct;
   const leg = (hip, side, fx, fyUp, k, toe, z, heel, onToe) => {
     const pt = Math.max(p.pointe, onToe), wx = sg * (fx * yc + 12 * z * ys), wy = -fyUp - 7 * pt;      // where the ankle is before the body tips, measured from the ankle pivot
     drawLeg(hip[0], hip[1], sg * (wx * ct + wy * st), -6 - wx * st + wy * ct, side, k * yc + side * Math.sqrt(Math.max(0, 1 - k * k)) * ys,
-      side * toe * yc + 1.1 * ys, fyUp, z * yc, pt, heel, -p.tilt * sg);
+      side * toe * yc + 1.1 * ys, fyUp, z * yc, pt, heel, -p.tilt * sg, floor);
   };
   const legL = () => leg(hipL, -1, p.lfx, p.lfy, p.lK, p.lToe, p.lz, p.lHeel, p.lPt), legR = () => leg(hipR, 1, p.rfx, p.rfy, p.rK, p.rToe, p.rz, p.rHeel, p.rPt);
   drawTutu(hx + wx * 5, hy + wy * 5, aH, false);
@@ -1823,7 +1859,7 @@ function drawDancer(p, ax, ay){
 
 /* ---------- confetti and dust ---------- */
 function burst(x, y, n, pow, spread, dir){
-  if (reduce) n = Math.ceil(n / 3);
+  if (reduce) return;
   const cols = STYLES[sec.style].cols.concat(C.paper);
   for (let i = 0; i < n && parts.length < 280; i++){
     const a = dir + (Math.random() - .5) * spread, v = pow * (.4 + Math.random() * .8);
@@ -1831,7 +1867,7 @@ function burst(x, y, n, pow, spread, dir){
                  w: 4 + Math.random() * 4, h: 6 + Math.random() * 5, c: cols[i % cols.length], life: 2.2 + Math.random() * 1.2 });
   }
 }
-function puff(x, y){ for (let i = 0; i < 6; i++) puffs.push({ x: x + (i - 2.5) * 11, y, vx: (i - 2.5) * 16, r: 5 + Math.random() * 5, life: .5 }); }
+function puff(x, y){ if (reduce) return; for (let i = 0; i < 6; i++) puffs.push({ x: x + (i - 2.5) * 11, y, vx: (i - 2.5) * 16, r: 5 + Math.random() * 5, life: .5 }); }
 function drawPuffs(dt){
   for (let i = puffs.length - 1; i >= 0; i--){
     const q = puffs[i]; q.life -= dt; if (q.life <= 0){ puffs.splice(i, 1); continue; }
@@ -1883,7 +1919,11 @@ function buildBus(dest){                         // the output chain; rebuilt fr
   const fb = ac.createGain(); fb.gain.value = .45;
   const wet = ac.createGain(); wet.gain.value = .55;
   echoIn.connect(delayN); delayN.connect(lp); lp.connect(hp); hp.connect(wet); wet.connect(master); hp.connect(fb); fb.connect(delayN);
-  if (old){ try { old.disconnect(); } catch (err){} }
+  if (old){
+    // Fade the old bus on Encore, including notes already queued for the previous show.
+    old.gain.setTargetAtTime(0, ac.currentTime, .006);
+    setTimeout(() => old.disconnect(), 50);
+  }
 }
 function silentWavUrl(){                         // half a second of silence, used to keep phone audio awake
   const sr = 8000, n = sr / 2, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
@@ -1901,6 +1941,7 @@ function keepAwake(){                            // on iPhones a playing media e
   } catch (err){}
 }
 function initAudio(){                            // call from a tap: creates the synth, or wakes it if the phone paused it
+  if (paused) return;
   if (ac){
     if (ac.state !== 'running' && ac.state !== 'closed'){ const pr = ac.resume(); if (pr && pr.catch) pr.catch(() => {}); }
     keepAwake(); return;
@@ -2723,12 +2764,18 @@ function playStep(n, t, spb){
   if (rs % 32 >= 28 && !(STYLES[style].three && rs % 4 === 3)) fill(style, rs % 32 - 28, t + (STYLES[style].three ? (rs % 4) * spb / 12 : 0));
 }
 function schedule(){
-  if (!ac || ac.state !== 'running'){ nextStep = Math.ceil(beat * 4); return; }
-  const spb = 60 / bpm;
+  if (!ac || (ac.state !== 'running' && beat > 0)){ nextStep = Math.max(nextStep, Math.ceil(beat * 4)); return; }
+  const now = ac.currentTime, spb = 60 / bpm, edge = DROP + next.at;
+  const incoming = STYLES[next.style];
+  const nextSpb = next.style !== sec.style || (incoming.accel && !manualTempo) ? 60 / incoming.bpm : spb;
   if (nextStep / 4 < beat - .05) nextStep = Math.ceil(beat * 4);
-  while ((nextStep / 4 - beat) * spb < .14){
-    playStep(nextStep, ac.currentTime + Math.max(0, (nextStep / 4 - beat) * spb) + .01, spb);
-    nextStep++;
+  // The downbeat may be scheduled before the dancer reaches it. Split the
+  // lookahead at that beat so the new song uses its own spacing and note lengths.
+  while (true){
+    const at = nextStep / 4, after = at >= edge;
+    const offset = after ? (edge - beat) * spb + (at - edge) * nextSpb : (at - beat) * spb;
+    if (offset >= .14) break;
+    playStep(nextStep++, now + Math.max(0, offset) + .01, after ? nextSpb : spb);
   }
 }
 function quickFill(beats){                       // a short roll when a move is picked by hand
@@ -2742,13 +2789,30 @@ function quickFill(beats){                       // a short roll when a move is 
 function setTempo(v){ bpm = v; $('tempo').value = String(v); $('bpm').textContent = String(v); }
 function startShow(){
   if (started && beat < DROP) return;
+  const restart = started;
+  paused = false;
   initAudio();
+  // A pending manual selection belongs to the new show too.
+  const chosen = autoDJ ? (next.cut ? next.style : sec.style) : pickedStyle;
+  if (chosen !== sec.style || (STYLES[chosen].accel && !manualTempo)){
+    manualTempo = false; setTempo(STYLES[chosen].bpm);
+  }
+  if (mode !== 'auto') manualMove = mode;
+  phraseBase = 0;
+  moveName = mode === 'auto' ? AUTO_MOVES[chosen][0] : manualMove;
   introFrom = { x: anchor.x, level: anchor.level };
+  moveStart = 2;
   travel = 0; tapHop = 0; tapHopV = 0; sw = null; mix = { t0: 0, base: 0 };
-  sec = { start: 0, style: sec.style };
+  sec = { start: 0, style: chosen };
   next = { at: 32, style: autoDJ ? rotate(sec.style) : sec.style, build: 4, riser: false };
   started = true; beat = 0; nextStep = 0;
-  $('start').hidden = true; $('encore').disabled = false;
+  if (restart && ac) buildBus();
+  $('start').hidden = true; $('encore').disabled = true;
+  $('pause').hidden = false; $('pause').textContent = 'Pause';
+  resetClock();
+  schedule();                                  // queue the very first kick even on a slow display
+  if (timer === null) timer = setInterval(tick, 30);
+  updateUi();
 }
 function dropFx(big){
   shake = reduce ? 0 : big ? 9 : 5; flash = reduce ? 0 : big ? .5 : .32;
@@ -2760,9 +2824,10 @@ function advanceSection(){
   const changed = next.style !== sec.style;
   phraseBase += Math.ceil((next.at - sec.start) / 8);
   sec = { start: next.at, style: next.style };
+  moveStart = sec.start;
   next = { at: sec.start + 32, style: autoDJ ? rotate(sec.style) : sec.style, build: 4, riser: false };
   mix = { t0: 0, base: 0 }; if (sw && sw.skip) sw = null;
-  if (changed) setTempo(STYLES[sec.style].bpm);
+  if (changed){ manualTempo = false; setTempo(STYLES[sec.style].bpm); }
   dropFx(false); pop = 1.4;
 }
 function cutTo(style){                           // bring the change of music forward to the next bar line, with at least two beats of build
@@ -2777,20 +2842,21 @@ function pickStyle(x){
   pickedStyle = x;
   if (x === 'auto'){ autoDJ = true; next.style = rotate(sec.style); return; }
   autoDJ = false;
-  if (!started || beat < DROP){ sec.style = x; next.style = x; setTempo(STYLES[x].bpm); return; }
+  if (x === sec.style && STYLES[x].accel) manualTempo = false;
+  if (!started || beat < DROP){ manualTempo = false; sec.style = x; next.style = x; if (mode === 'auto') moveName = AUTO_MOVES[x][0]; setTempo(STYLES[x].bpm); return; }
   cutTo(x);
 }
 function skipStyle(){                            // on to the next music in the running order now; a style that was picked by hand moves on and stays picked
   const lb = beat - DROP, waiting = started && lb >= 0 && next.style !== sec.style && (next.cut || next.at - lb <= next.build);
   const to = rotate(waiting ? next.style : sec.style);      // a second press during the build skips one further
   if (!autoDJ) pickedStyle = to;
-  if (!started || lb < 0){ sec.style = to; next.style = autoDJ ? rotate(to) : to; setTempo(STYLES[to].bpm); return; }
+  if (!started || lb < 0){ manualTempo = false; sec.style = to; next.style = autoDJ ? rotate(to) : to; if (mode === 'auto') moveName = AUTO_MOVES[to][0]; setTempo(STYLES[to].bpm); return; }
   cutTo(to);
 }
 function pickMove(m){
   const lb = beat - DROP;
   if (m === 'auto'){ mode = 'auto'; sw = null; return; }
-  if (!started || lb < 2){ mode = m; manualMove = m; sw = null; return; }
+  if (!started || lb < 2){ mode = m; moveName = manualMove = m; sw = null; return; }
   if (mode === m && !sw) return;
   const from = mode === 'auto' ? moveName : manualMove, at = Math.ceil(lb + .4);
   mode = m; manualMove = from;
@@ -2799,10 +2865,11 @@ function pickMove(m){
 }
 function skipMove(){                             // on to the next move with a flourish: the next in this music's own set, or once that runs out the next on its page
   const lb = beat - DROP, list = AUTO_MOVES[sec.style];
-  if (!started || lb < 2 || phase === 'build' || phase === 'land' || sw) return;
+  if (phase === 'build' || sw) return;
   if (mode === 'auto'){
-    const ph = Math.floor((lb - sec.start - mix.t0) / 8), at = autoIndex(ph);
+    const ph = lb < 2 ? 0 : Math.floor((lb - sec.start - mix.t0) / 8), at = autoIndex(ph);
     for (let n = 1; n < list.length; n++) if (list[(at + n) % list.length] !== moveName){
+      if (lb < 2){ mix.base += n; moveName = list[(at + n) % list.length]; return; }
       const end = Math.ceil(lb + .4);
       sw = { start: lb, at: end, skip: n + ph, kind: KINDS[swCount % KINDS.length], par: swCount % 2 === 1 }; swCount++;
       quickFill(end - lb); return;
@@ -2824,14 +2891,22 @@ function updateUi(){
     let want = '';
     if (sec.style !== seenStyle){ seenStyle = sec.style; want = TAB_OF[sec.style]; }
     if ((phase === 'move' || phase === 'trans' || phase === 'drop') && moveName !== seenMove){ seenMove = moveName; want = TAB_OF_MOVE[moveName] || want; }
-    if (want && idleT >= tabHold) tab = want;
+    // Auto DJ must not hide a control while someone is using the keyboard.
+    if (want && idleT >= tabHold && !document.querySelector('.styles :focus-visible,.moves :focus-visible')) tab = want;
   }
   const pressedMove = mode === 'auto' ? 'auto' : sw && sw.to ? sw.to : manualMove;
-  const needTap = audioDownT > .7;
-  const key = [pickedStyle, sec.style, pressedMove, dancing ? moveName : '', started, needTap, tab].join('|');
+  const needTap = !paused && audioDownT > .7;
+  const queued = dancing && next.style !== sec.style && (next.cut || phase === 'build') ? STYLES[next.style].label : '';
+  const cue = queued || (sw && sw.to ? LABEL[sw.to] : '');
+  const key = [pickedStyle, sec.style, pressedMove, dancing ? moveName : '', started, needTap, tab, cue].join('|');
   if (key !== uiKey){
     uiKey = key;
-    $('hint').hidden = !needTap;                  // the only words on the stage: a nudge when the phone has blocked the sound
+    $('encore').disabled = !dancing;
+    $('cue').hidden = !cue || needTap;
+    $('cue').textContent = cue ? 'Up next · ' + cue : '';
+    const title = started ? STYLES[sec.style].label + (dancing ? ', ' + LABEL[moveName] : ', count-in') + (cue ? '. Up next ' + cue : '') : '';
+    if ($('playing').textContent !== title) $('playing').textContent = title;
+    $('hint').hidden = !needTap;
     $('autodj').setAttribute('aria-pressed', String(pickedStyle === 'auto')); $('automix').setAttribute('aria-pressed', String(pressedMove === 'auto'));
     tabs.forEach(el => { el.setAttribute('aria-pressed', String(el.dataset.tab === tab)); el.classList.toggle('live', started && el.dataset.tab !== tab && el.dataset.tab === TAB_OF[sec.style]); });
     pills.forEach(el => { el.hidden = el.dataset.tab !== tab; el.setAttribute('aria-pressed', String(el.dataset.style === pickedStyle)); el.classList.toggle('live', started && el.dataset.style === sec.style); });
@@ -2842,31 +2917,54 @@ function updateUi(){
   if (d !== hudDot){ hudDot = d; dots.forEach((el, i) => el.classList.toggle('on', i === d)); }
 }
 
-function frame(now){
-  const dt = Math.min(.05, Math.max(0, (now - lastT) / 1000 || 0)); lastT = now;
-  idleT += dt;
+function resetClock(){
+  clockTime = ac && ac.state === 'running' ? ac.currentTime : null;
+  wallTime = performance.now() / 1000;
+}
+function tick(){
+  if (!started || paused || document.hidden) return;
+  const lastAudio = clockTime, lastWall = wallTime;
+  resetClock();
+  let dt = Math.max(0, clockTime !== null && lastAudio !== null ? clockTime - lastAudio : wallTime - lastWall);
   const prev = beat;
-  if (started){ beat += dt * bpm / 60; schedule(); }
-  if (started && prev < DROP && beat >= DROP){ dropFx(true); pop = 1.4; }
-  if (started && beat >= DROP){
+  // Integrate the musical clock independently of the animation's capped physics step.
+  // If a frame straddles a change, charge the remainder to the new tempo.
+  while (true){
+    const edge = DROP + next.at, until = (edge - beat) * 60 / bpm;
+    if (dt < until) break;
+    beat = edge; advanceSection(); dt -= until;
+  }
+  beat += dt * bpm / 60;
+  if (prev < DROP && beat >= DROP){ dropFx(true); pop = 1.4; }
+  if (beat >= DROP){
     const lb = beat - DROP, plb = prev - DROP;
-    if (lb >= next.at) advanceSection();
-    else if (Math.floor((lb - sec.start) / 8) > Math.floor((plb - sec.start) / 8) && lb - sec.start > 1) pop = 1;
+    if (Math.floor((lb - sec.start) / 8) > Math.floor((plb - sec.start) / 8) && lb - sec.start > 1) pop = 1;
     if (sw && lb >= sw.at){
       if (sw.skip) mix = { t0: sw.at - sec.start, base: mix.base + sw.skip }; else manualMove = sw.to;
+      moveStart = sw.at;                         // begin at the preparation pose, even when switching mid-phrase
       sw = null; pop = 1;
     }
-    const landed = x => Math.floor((x - sec.start - 3) / 4);
-    if (phase === 'move' && moveName === 'spin' && lb - sec.start > 3 && landed(lb) > landed(plb)){
+    const landed = x => Math.floor((x - moveStart - 3) / 4);
+    if (phase === 'move' && moveName === 'spin' && lb - moveStart >= 3 && landed(lb) > landed(plb)){
       puff(anchor.x, FLOOR); burst(anchor.x, FLOOR - 90, 16, 240, TAU, 0); if (!reduce) shake = 3;
     }
   }
-  pop *= Math.exp(-dt * 8);
-  const st = STYLES[sec.style], dancing = started && beat >= DROP;
-  if (dancing && st.accel){                        // the Mountain King runs away with the tempo
+  const st = STYLES[sec.style];
+  if (beat >= DROP && st.accel && !manualTempo){
     const v = Math.min(178, 2 * Math.round((st.bpm + st.accel * (beat - DROP - sec.start) / 4) / 2));
     if (v !== bpm) setTempo(v);
   }
+  schedule();
+}
+
+function frame(now){
+  const dt = paused ? 0 : Math.min(.05, Math.max(0, (now - lastT) / 1000 || 0)); lastT = now;
+  if (paused && !resized){ updateUi(); requestAnimationFrame(frame); return; }
+  resized = false;
+  tick();
+  idleT += dt;
+  pop *= Math.exp(-dt * 8);
+  const st = STYLES[sec.style], dancing = started && beat >= DROP;
   const kc = 1 - Math.exp(-dt * 9);
   for (const w in wear) wear[w] = lerp(wear[w], dancing && st.costume === w ? 1 : 0, kc);
   audioWatch(dt);
@@ -2876,9 +2974,15 @@ function frame(now){
   const tg = targetPose(), tp = tg.p, k = 1 - Math.exp(-dt * 22);
   for (const f of SMOOTH) cur[f] = lerp(cur[f], tp[f], k);
   cur.sx = tp.sx; cur.sy = tp.sy; cur.lBack = tp.lBack; cur.rBack = tp.rBack; cur.face = tp.face; cur.over = tp.over; cur.rope = tp.rope; cur.tamb = tp.tamb;
+  // Finish rolling up from floorwork before crossing a side view. Mirroring a
+  // tilted body halfway through the roll would swap head and feet in one frame.
+  const rising = (phase === 'trans' || phase === 'build' || tp.rot === 0) && Math.abs(Math.sin(cur.rot / 2)) > .06;
   if (phase === 'idle' || phase === 'intro') cur.rot = tp.rot;       // the entrance flips are exact
-  else { const dr = mod(tp.rot - cur.rot + PI, TAU) - PI; cur.rot = Math.abs(dr) < .002 ? tp.rot : cur.rot + dr * k; }   // otherwise he turns the short way, so a headspin cut short rolls upright
-  cur.yaw = mod(cur.yaw + (mod(tp.yaw - cur.yaw + PI, TAU) - PI) * (1 - Math.exp(-dt * 30)) + PI, TAU) - PI;      // a turn also takes the short way
+  else {
+    const dr = mod(tp.rot - cur.rot + PI, TAU) - PI;
+    cur.rot = Math.abs(dr) < .002 ? tp.rot : cur.rot + (rising ? clamp(dr * k, -16 * dt, 16 * dt) : dr * k);
+  }
+  if (!rising) cur.yaw = mod(cur.yaw + (mod(tp.yaw - cur.yaw + PI, TAU) - PI) * (1 - Math.exp(-dt * 30)) + PI, TAU) - PI;      // a turn also takes the short way
   travel = lerp(travel, tg.tx, 1 - Math.exp(-dt * 12));
   anchor.x = tg.ax + travel; anchor.level = tg.level; anchor.lift = tg.lift;
 
@@ -3117,8 +3221,20 @@ window.ceoDanceLab = {
 /* ---------- controls ---------- */
 $('start').addEventListener('click', startShow);
 $('encore').addEventListener('click', startShow);
+$('pause').addEventListener('click', () => {
+  paused = !paused;
+  $('pause').textContent = paused ? 'Resume' : 'Pause';
+  if (paused){
+    if (ac && ac.suspend) ac.suspend().catch(() => {});
+    if (keepAlive) keepAlive.pause();
+  } else {
+    initAudio(); resetClock();
+  }
+  updateUi();
+});
 cv.addEventListener('click', e => {
   if (!started){ startShow(); return; }
+  if (paused) return;
   const r = cv.getBoundingClientRect();
   burst((e.clientX - r.left - ox) / S, (e.clientY - r.top) / S, 26, 260, TAU, 0);
   if (beat >= DROP + .5 && tapHop === 0 && phase === 'move') tapHopV = 250;
@@ -3128,13 +3244,13 @@ pills.forEach(el => el.addEventListener('click', () => { pickStyle(el.dataset.st
 chips.forEach(el => el.addEventListener('click', () => { pickMove(el.dataset.move); if (!started) startShow(); else initAudio(); }));
 tabs.forEach(el => el.addEventListener('click', () => { tab = el.dataset.tab; tabHold = idleT + 8; updateUi(); }));   // browsing by hand: hold the page a while
 $('autodj').addEventListener('click', () => {    // off: stay on the style that is playing
-  if (!started){ startShow(); return; }
+  if (!started) startShow();
   pickStyle(autoDJ ? sec.style : 'auto'); initAudio(); updateUi();
 });
-$('skipdj').addEventListener('click', () => { if (!started){ startShow(); return; } skipStyle(); tabHold = 0; initAudio(); updateUi(); });
-$('skipmix').addEventListener('click', () => { if (!started){ startShow(); return; } skipMove(); tabHold = 0; initAudio(); updateUi(); });
+$('skipdj').addEventListener('click', () => { skipStyle(); if (!started) startShow(); tabHold = 0; initAudio(); updateUi(); });
+$('skipmix').addEventListener('click', () => { if (!started) startShow(); skipMove(); tabHold = 0; initAudio(); updateUi(); });
 $('automix').addEventListener('click', () => {   // off: keep doing the move he is doing
-  if (!started){ startShow(); return; }
+  if (!started) startShow();
   if (mode === 'auto'){ mode = manualMove = moveName; sw = null; } else pickMove('auto');
   initAudio(); updateUi();
 });
@@ -3147,7 +3263,7 @@ $('test').addEventListener('click', async () => {
   bt.disabled = false; bt.textContent = 'Test'; showReport(res);
 });
 $('reportClose').addEventListener('click', () => { $('report').hidden = true; $('test').focus(); });
-$('tempo').addEventListener('input', e => { bpm = +e.target.value; $('bpm').textContent = String(bpm); });
+$('tempo').addEventListener('input', e => { manualTempo = true; setTempo(+e.target.value); });
 $('sound').addEventListener('click', () => {
   muted = !muted;
   const s = $('sound'); s.setAttribute('aria-pressed', String(!muted)); s.textContent = muted ? 'Sound off' : 'Sound on';
@@ -3159,7 +3275,8 @@ $('sound').addEventListener('click', () => {
 const wake = () => { if (started && !muted) initAudio(); };
 for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(ev, wake, true);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && started && !muted && ac && ac.state !== 'running'){ const pr = ac.resume(); if (pr && pr.catch) pr.catch(() => {}); }
+  resetClock();
+  if (!document.hidden && started && !paused && !muted && ac && ac.state !== 'running'){ const pr = ac.resume(); if (pr && pr.catch) pr.catch(() => {}); }
   uiKey = '';
 });
 

@@ -1,8 +1,12 @@
 # Dance Stage quality check
 
-Run it before committing any change to `dance/index.html`:
+Read the [playback review and next experiments](REVIEW.md) for the reproduced issues and listening checklist.
 
-```
+From the repository root, install the test dependencies once and run the full check before committing a Dance Stage change.
+
+```sh
+npm install --ignore-scripts --no-save --no-package-lock playwright@1.62.1
+npx playwright install --only-shell chromium
 node _tests/dance/check.js
 ```
 
@@ -11,12 +15,21 @@ It needs Node and Playwright with Chromium, opens the page headless, and takes a
 | File | What it is |
 | --- | --- |
 | `check.js` | The runner: floors, drift against the baseline, the owner's verdicts, and the report. |
+| `playback.js` | Browser tests for live timing, controls, layout, floor contact and move changes. |
 | `quality.js` | The measures. Runs inside the page on `window.ceoDanceLab`, the small bench the page exposes for tests. |
 | `baseline.json` | How every style and move measured, and three coarse pictures of every move, when last accepted. |
 | `verdicts.json` | What the site's owner has said about the music and the moves, in their own words. |
 | `listen.js` | Optional: a second opinion on the music from models that can hear it or read its notes. Needs a key; see below. |
 
 This folder starts with an underscore so that Quarto leaves it out of the site.
+
+## Playback tests
+
+Run `node _tests/dance/playback.js` for a quick pass. The full command above runs it first. A failure stops the run before any baseline write. Keep the checked-in source and published HTML identical.
+
+- The real page runs with fallback fonts at eight viewport sizes. Each program is checked with both sound labels. Keyboard and touch tests start, pause, mute, resize and resume the show. A separate load tests the visual fallback without Web Audio.
+- An in-memory copy uses a controlled clock. The test records actual note scheduling, frame timing, projected knee and ankle positions, and control state. It checks the count-in, automatic and manual tempo, a transition without animation frames, a full Auto DJ rotation, focus, Encore, and selected move changes. The observer never ships in the page.
+- The numeric checks reject missing or non-finite measurements, malformed pictures and a missing baseline. Only an explicit `--update` can initialize a missing baseline. A failed check leaves the baseline intact.
 
 ## What it checks
 

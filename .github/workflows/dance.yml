@@ -1,0 +1,25 @@
+name: Dance Stage
+on:
+  pull_request:
+    paths:
+      - 'dance/**'
+      - 'docs/dance/**'
+      - '_tests/dance/**'
+      - '.github/workflows/dance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node _tests/dance/check.js
