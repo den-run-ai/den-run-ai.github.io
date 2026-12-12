@@ -333,7 +333,7 @@ const STYLES = {
   swing:    { label:'Electro swing', wall:'ELECTRO SWING',    bpm:126, vol:.88, tune:true, cols:['#FFD23F', '#F3EEFF', '#FF9A3D', '#FF5D5D'] },
   slap:     { label:'Slap house',    wall:'SLAP HOUSE', bpm:124, vol:1.35, cols:['#3DE0D0', '#4D7CFF', '#FF4FD8', '#F3EEFF'] },
   midnight: { label:'Midnight shuffle', wall:'MIDNIGHT SHUFFLE', bpm:100, vol:.88, tune:true, cols:['#57C8D9', '#858CFF', '#B5DFFF', '#D79CE8'] },
-  disco:    { label:'Disco',         wall:'DISCO',   bpm:120, vol:.65, tune:true, cols:['#FF4FD8', '#FFD23F', '#3DE0D0', '#FF5D5D'] },
+  disco:    { label:'Disco',         wall:'DISCO',   bpm:120, vol:.69, tune:true, cols:['#FF4FD8', '#FFD23F', '#3DE0D0', '#FF5D5D'] },
   italo:    { label:'Italo disco',   wall:'ITALO DISCO', bpm:124, vol:1.14, tune:true, cols:['#4D7CFF', '#FF4FD8', '#F3EEFF', '#3DE0D0'] },
   nudisco:  { label:'Nu disco',      wall:'NU DISCO', bpm:122, vol:.46, tune:true, cols:['#FF9A3D', '#FF4FD8', '#8E6BFF', '#3DE0D0'] },
   // Latin: original tunes in each style, on plucked strings
@@ -2414,14 +2414,14 @@ const SL_RIFF = [{ 0:79, 3:82, 6:84, 8:82, 11:79, 14:77 }, { 0:79, 3:77, 6:74, 8
 const MN_ROOT = [48, 44, 51, 46], MN_CH = [[60, 63, 67, 70], [60, 63, 67, 68], [58, 63, 67, 70], [58, 62, 65, 69]];
 const MN = melody(`- g5 g5/1 f5/1 eb5 f5 g5 c6/4 | - bb5 bb5/1 ab5/1 g5 ab5 g5 eb5/4 | - g5 g5/1 f5/1 eb5 f5 g5 bb5/4 | - f5 f5/1 eb5/1 d5 eb5 f5 d5/4 |
   c6/3 bb5/1 g5 eb5 - g5 bb5 c6 | c6/3 bb5/1 ab5 eb5 - ab5 bb5 c6 | d6/3 c6/1 bb5 g5 - g5 bb5 g5 | f5/4 d5/4 f5 g5 bb5 -`);
-// Disco in E minor, the way the records with strings and horns went. Four bars rock between Em7 and A7 while a horn riff is answered by high strings; then the
-// strings take the tune, falling a step with each chord (Cmaj7, Bm7, Am7) and climbing the B7 back to the top. The bass walks into every change
-const DS_ROOT = [40, 45, 40, 45, 48, 47, 45, 47], DS_WALK = [[42, 43], [43, 42], [42, 43], [45, 47], [60, 0], [59, 0], [43, 45], [45, 42]];
-const DS_CH = [[62, 67, 71, 74], [61, 64, 67, 71], [62, 67, 71, 74], [61, 64, 67, 71], [60, 64, 67, 71], [59, 62, 66, 69], [57, 60, 64, 67], [57, 59, 64, 66]];
-const DS_HORN = melody(`e5/3 g5/1 a5 b5/4 -/2 d6/1 b5/1 a5 | -/16 | e5/3 g5/1 a5 b5/4 -/2 d6/1 e6/1 d6 | -/16 |
-  -/3 e5+b4/1 -/2 e5+b4 -/8 | -/3 d5+a4/1 -/2 d5+a4 -/8 | -/3 c5+g4/1 -/2 c5+g4 -/8 | -/8 f#5+d#5/1 -/1 f#5+d#5/1 -/1 a5+f#5/4`);
-const DS_STR = melody(`-/16 | -/2 e6/6 c#6 b5 a5/4 | -/16 | -/2 e6/4 g6 f#6 e6 c#6/4 |
-  e6/6 d6 e6 g6/6 | f#6/6 e6 d6 b5/6 | e6/6 d6 c6 a5/6 | b5/3 a5/3 f#5 d#5/1 f#5/1 a5/1 b5/1 d#6/4`);
+// Disco: electric piano over Dm7, G7, C6, Am7. The second pass lifts to Em7
+// in bar seven. The keys rest on the last two beats as the bass leads back into D.
+const DS_ROOT = [38, 43, 36, 33, 38, 43, 40, 33];
+const DS_CH = [[57,60,65], [55,59,65], [55,60,64], [55,60,64], [57,60,65], [55,59,65], [55,59,62], [55,60,64]];
+const DS_KEYS = melody(`- a4/3 c5/1 d5/4 - c5 a4 | - g4/3 a4/1 b4/4 -/6 | - g4/3 a4/1 c5/4 - a4 g4 | e4/3 g4/1 a4/4 -/8 |
+  - a4/3 c5/1 d5/4 - c5 a4 | g4/3 a4/1 b4/4 -/2 a4 g4/4 | - g4/3 a4/1 b4/4 - g4 e4 | a4/3 g4/1 e4/4 -/8`);
+// A fingered octave, a rest, and a pickup into the following chord.
+const DS_BASS = { 0:0, 3:12, 6:7, 8:0, 10:12, 13:7 }, DS_PICKUP = [41, 35, 35, 36, 41, 43, 35, 36];
 // Nu disco in F (Bbmaj7, Am7, Gm7, and the same chord again over a C in the bass): a line sung through a talk box, answered a step lower each bar
 const ND_ROOT = [46, 45, 43, 48], ND_CH = [[58, 62, 65, 69], [57, 60, 64, 67], [55, 58, 62, 65], [55, 58, 62, 65]];
 const ND = melody(`-/2 c6 a5/1 c6/3 a5 g5 f5/4 | -/2 g5 a5/1 g5/3 e5 d5 e5/4 | -/2 f5 g5/1 f5/3 d5 f5 g5/4 | a5/3 bb5/1 a5 g5 a5 c6/6 |
@@ -2536,16 +2536,25 @@ Object.assign(PAT, {
     tune(MN[b8], s, t, spb, 'whistle', .07, { glide: true, len: 1 });
     if (b8 >= 4 && (s === 3 || s === 11)) lead(t, mtof(MN_CH[b4][2] + 12), spb * .4, 'pluck', .08, .45);
   },
-  disco(s, bar, t, spb){                         // seventies disco: four on the floor with the hi-hat opening on every off-beat, a bass guitar jumping octaves, a guitar scratching sixteenths, a horn riff, and strings in octaves that answer it and then take the tune
-    const b8 = bar % 8, q = s % 4, root = DS_ROOT[b8], w = DS_WALK[b8][s - 14], ch = b8 === 7 && s >= 8 ? [57, 59, 63, 66] : DS_CH[b8];
-    if (q === 0) kick(t, 1);
-    if (s === 4 || s === 12){ clap(t, .36); snare(t, .22); }
-    hat(t, q === 2 ? .11 : .03, q === 2 ? .22 : .08);
-    if (s % 2 === 0 && s < 14) pluck(t, root + (q === 2 ? 12 : 0), .36, { cut: 900, dur: spb * .4 }); else if (w) pluck(t, w, .32, { cut: 900, dur: spb * .22 });
-    if (s === 0) sub(t, mtof(root), spb * .7, .14);
-    if ('..xx..x...xx.xx.'[s] === 'x') strum(t, ch, .08, { dur: .055, up: q === 3, gap: .005, bright: true });
-    tune(DS_HORN[b8], s, t, spb, 'brass', .15, { harm: true, len: .8, send: .12 }); tune(DS_HORN[b8], s, t, spb, 'reed', .06, { up: -12, len: .8 });
-    tune(DS_STR[b8], s, t, spb, 'strings', .12, { send: .18 }); tune(DS_STR[b8], s, t, spb, 'strings', .08, { up: -12, det: 1.004 });
+  disco(s, bar, t, spb){
+    const b = bar % 8, q = s % 4, root = DS_ROOT[b], ch = DS_CH[b];
+    if (q === 0) kick(t, 1.04);
+    if (s === 4 || s === 12) clap(t + spb * .018, .355);
+    if (q === 2) hat(t, s === 14 ? .095 : .065, .155);
+    else if (s === 3 || s === 11) hat(t, .025, .046);
+    const offset = DS_BASS[s];
+    if (offset !== undefined || s === 15){
+      const bass = s === 15 ? DS_PICKUP[b] : root + offset;
+      const dur = spb * (s === 0 ? .57 : s === 15 ? .17 : .33);
+      pluck(t, bass, .34, { cut: 820, dur });
+      sub(t, mtof(bass), dur, q === 0 ? .2 : .085);
+    }
+    // Short muted guitar chops sit just behind the beat, answering the keys.
+    if (s === 2 || s === 7 || s === 10 || (s === 14 && b % 2 === 0))
+      strum(t + spb * .014, ch, s === 7 ? .07 : .115, { dur: spb * .14, gap: .006, up: s === 7 });
+    play(DS_KEYS[b], s, t, spb, (at, m, d) => ep(at, m, d * .78, .115, { send: .15 }));
+    if ((b === 1 || b === 3 || b === 5) && (s === 11 || s === 14))
+      pluck(t, ch[s === 11 ? 2 : 1] + 12, .115, { dur: spb * .34, send: .12 });
   },
   nudisco(s, bar, t, spb){                       // nu disco: chords chopped between the beats through a filter that opens over eight bars, a bass guitar popping octaves, and a tune sung through a talk box
     const b4 = bar % 4, b8 = bar % 8, q = s % 4, root = ND_ROOT[b4], open = 520 * Math.pow(2, 2.3 * (b8 * 16 + s) / 128), bn = { 0: 0, 3: 12, 6: 0, 8: 7, 11: 12, 14: 0 }[s];
@@ -2751,6 +2760,8 @@ function playStep(n, t, spb){
     delayN.delayTime.setTargetAtTime(Math.min(1.4, spb * .75), t, .03);
     master.gain.setTargetAtTime(STYLES[style].vol, t, .02);
   }
+  // The Disco bass pickup takes the place of the usual drum fills and riser.
+  if (style === 'disco'){ PAT.disco(rs % 16, Math.floor(rs / 16), t, spb); return; }
   if (rs === 0){ crash(t, .4); boom(t); }
   else if (rs % 32 === 0) crash(t, .16);
   if (toDrop <= build + 1e-6){
