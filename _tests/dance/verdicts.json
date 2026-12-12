@@ -8,7 +8,7 @@
     "midnight": { "verdict": "loved", "said": "midnight shuffle was very well designed in multiple attempts" },
     "salsa": { "verdict": "fine", "said": "tango and salsa felt not that bad", "when": "2026-11-23" },
     "tango": { "verdict": "fine", "said": "tango and salsa felt not that bad", "when": "2026-11-23" },
-    "disco": { "verdict": "reworked", "said": "Disco - disco music is very annoying, can you fix/improve/replace?", "previous": "disco disco is not on theme and very poor notes", "note": "Replaced the high strings and horns with an electric piano groove. The replacement has not been judged." },
+    "disco": { "verdict": "reworked", "said": "Nope it sounds like some random juzz with no rhyme", "previous": ["disco disco is not on theme and very poor notes", "Disco - disco music is very annoying, can you fix/improve/replace?"], "note": "The owner rejected the electric piano version. The four-note synth hook and straight octave bass have not been judged." },
     "synthpop": { "verdict": "reworked", "said": "pop music looks very weak", "note": "Rewritten after that. The rewrite has not been judged." },
     "dancepop": { "verdict": "reworked", "said": "pop music looks very weak", "note": "Rewritten after that. The rewrite has not been judged." }
   },

@@ -80,7 +80,8 @@ function observe(){
     get currentTime(){ return ms / 1000; }
     get state(){ return 'running'; }
   };
-  const steps = [], chords = [], play = playStep, voice = lead;
+  const steps = [], chords = [], kicks = [], play = playStep, voice = lead, drum = kick;
+  kick = (...args) => { kicks.push(args[0]); drum(...args); };
   playStep = (n,t,spb) => { steps.push({n,t,spb}); play(n,t,spb); };
   lead = (...args) => { if (args[3] === 'strings' && args[4] === .05) chords.push(args[0]); voice(...args); };
   // Check the actual knees and ankles after inverse kinematics and the canvas
@@ -113,7 +114,7 @@ function observe(){
       for (let i = 0; i < frames; i++){ ms += 1000 / fps; if (paint) raf(ms); else pump(); }
       return { beat, bpm, style: sec.style, move: moveName, mode, autoDJ, head, ankles, knee, support };
     },
-    steps, chords
+    steps, chords, kicks
   };
 }
 
@@ -155,6 +156,15 @@ async function playback(browser, file){
   await page.evaluate(() => sim.click('#encore'));
   const encore = await run(90, 25);
   assert.deepEqual([encore.style, encore.bpm, encore.move], ['techno', 130, 'robot'], 'Encore dropped a queued selection');
+
+  // The live build used to layer extra kicks over Disco near the loop point.
+  // Follow two complete phrases, including the four beats of count-in.
+  await fresh('[data-style=disco]');
+  const disco = await run(1350, 40, false);
+  assert.equal(disco.style, 'disco');
+  const kicks = await page.evaluate(() => sim.kicks);
+  assert.equal(kicks.length, 4 + 2 * 32, 'Disco lost or doubled a kick');
+  kicks.forEach((t, i) => near(t - kicks[0], i * .5, 'Disco beat ' + i));
 
   for (const style of ['mountain','sirtaki']){
     await fresh('[data-style=' + style + ']');
