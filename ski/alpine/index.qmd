@@ -17,10 +17,10 @@ body-classes: profile
 
 <ul class="chapters">
   <li><a href="#" data-t="0">0:00</a> <b>Intro</b> the outside-ski test</li>
-  <li><a href="#" data-t="20">0:20</a> <b>Technique</b> stance, edges, balance, turning with the legs, pole touch</li>
-  <li><a href="#" data-t="150">2:30</a> <b>Control</b> turn shape, brush or carve, turn sizes, the hockey stop</li>
-  <li><a href="#" data-t="249">4:09</a> <b>Steeps</b> staying stacked, short finished turns, the sideslip</li>
-  <li><a href="#" data-t="291">4:51</a> <b>Practice</b> seven mistakes and fixes, six drills, a session plan</li>
+  <li><a href="#" data-t="19.933">0:19</a> <b>Technique</b> stance, edges, balance, turning with the legs, pole touch</li>
+  <li><a href="#" data-t="150.167">2:30</a> <b>Control</b> turn shape, brush or carve, turn sizes, the hockey stop</li>
+  <li><a href="#" data-t="249.2">4:09</a> <b>Steeps</b> staying stacked, short finished turns, the sideslip</li>
+  <li><a href="#" data-t="291.1">4:51</a> <b>Practice</b> seven mistakes and fixes, six drills, a session plan</li>
 </ul>
 
 <p class="links"><a href="../video/alpine-skiing.mp4">Direct link (MP4)</a> · <a href="../">All ski films</a></p>

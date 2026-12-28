@@ -17,13 +17,13 @@ body-classes: profile
 
 <ul class="chapters">
   <li><a href="#" data-t="0">0:00</a> <b>Intro</b> touring and mountaineering</li>
-  <li><a href="#" data-t="53">0:53</a> <b>Prepare</b> forecast, avalanche terrain, gear, layers, bindings, skins</li>
-  <li><a href="#" data-t="342">5:42</a> <b>Uphill</b> skinning, turns on the climb, firm snow, moving as a team</li>
-  <li><a href="#" data-t="558">9:18</a> <b>Steep snow</b> bootpacking, crampons, the ice axe</li>
-  <li><a href="#" data-t="685">11:25</a> <b>Downhill</b> the transition, wild snow, steep and narrow</li>
-  <li><a href="#" data-t="818">13:38</a> <b>Rescue</b> if the slope releases, companion rescue</li>
-  <li><a href="#" data-t="928">15:28</a> <b>Practice</b> four drills, the next tour</li>
-  <li><a href="#" data-t="1007">16:47</a> <b>The rope</b> (optional) anchors, knots, the device, rappel</li>
+  <li><a href="#" data-t="53.6">0:53</a> <b>Prepare</b> forecast, avalanche terrain, gear, layers, bindings, skins</li>
+  <li><a href="#" data-t="342.4">5:42</a> <b>Uphill</b> skinning, turns on the climb, firm snow, moving as a team</li>
+  <li><a href="#" data-t="558.033">9:18</a> <b>Steep snow</b> bootpacking, crampons, the ice axe</li>
+  <li><a href="#" data-t="685.3">11:25</a> <b>Downhill</b> the transition, wild snow, steep and narrow</li>
+  <li><a href="#" data-t="818.167">13:38</a> <b>Rescue</b> if the slope releases, companion rescue</li>
+  <li><a href="#" data-t="928.8">15:28</a> <b>Practice</b> four drills, the next tour</li>
+  <li><a href="#" data-t="1007.6">16:47</a> <b>The rope</b> (optional) anchors, knots, the device, rappel</li>
 </ul>
 
 <p class="links"><a href="../video/ski-touring-and-mountaineering.mp4">Direct link (MP4)</a> · <a href="../">All ski films</a></p>

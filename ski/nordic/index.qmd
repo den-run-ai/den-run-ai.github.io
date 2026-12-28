@@ -15,8 +15,8 @@ body-classes: profile
 
 <ul class="chapters">
   <li><a href="#" data-t="0">0:00</a> <b>Technique</b> stance, edges, leg push, weight transfer, pole stroke</li>
-  <li><a href="#" data-t="150">2:30</a> <b>Gears</b> V1, V2, V2 alternate, choosing a gear</li>
-  <li><a href="#" data-t="266">4:26</a> <b>Practice</b> seven mistakes and fixes, six drills, a session plan</li>
+  <li><a href="#" data-t="150.967">2:30</a> <b>Gears</b> V1, V2, V2 alternate, choosing a gear</li>
+  <li><a href="#" data-t="266.2">4:26</a> <b>Practice</b> seven mistakes and fixes, six drills, a session plan</li>
 </ul>
 
 <p class="links"><a href="../video/nordic-skate-skiing.mp4">Direct link (MP4)</a> · <a href="../">All ski films</a></p>
