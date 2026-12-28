@@ -6,6 +6,8 @@ project:
     - "ceo-keynote-dance/"
     - "404.html"
     - "assets/"
+    - "ski/video/"
+    - "ski/chapters.js"
 
 website:
   title: "Denis Akhiyarov"

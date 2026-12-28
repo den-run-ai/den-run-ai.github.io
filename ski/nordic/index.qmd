@@ -1,0 +1,24 @@
+---
+title: "Nordic Skate Skiing"
+description: "Technique, gears and practice · 6:36"
+image: ../video/nordic-skate-skiing.jpg
+body-classes: profile
+---
+
+```{=html}
+<figure class="film">
+  <video controls playsinline preload="metadata" poster="../video/nordic-skate-skiing.jpg" aria-label="Nordic Skate Skiing, 6 minutes 36 seconds, narrated, captions on screen">
+    <source src="../video/nordic-skate-skiing.mp4" type="video/mp4">
+    <a href="../video/nordic-skate-skiing.mp4">Download the film (MP4)</a>
+  </video>
+</figure>
+
+<ul class="chapters">
+  <li><a href="#" data-t="0">0:00</a> <b>Technique</b> stance, edges, leg push, weight transfer, pole stroke</li>
+  <li><a href="#" data-t="150">2:30</a> <b>Gears</b> V1, V2, V2 alternate, choosing a gear</li>
+  <li><a href="#" data-t="266">4:26</a> <b>Practice</b> seven mistakes and fixes, six drills, a session plan</li>
+</ul>
+
+<p class="links"><a href="../video/nordic-skate-skiing.mp4">Direct link (MP4)</a> · <a href="../">All ski films</a></p>
+<script src="../chapters.js"></script>
+```

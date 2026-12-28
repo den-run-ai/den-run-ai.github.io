@@ -1,0 +1,52 @@
+---
+title: "Ski Technique Films"
+description: "Three narrated ski lessons. No footage: software draws every frame."
+image: video/ski-touring-and-mountaineering.jpg
+body-classes: profile
+---
+
+```{=html}
+<div class="films">
+
+<figure class="film">
+  <video controls playsinline preload="none" poster="video/nordic-skate-skiing.jpg" aria-label="Nordic Skate Skiing, 6 minutes 36 seconds, narrated, captions on screen">
+    <source src="video/nordic-skate-skiing.mp4" type="video/mp4">
+    <a href="video/nordic-skate-skiing.mp4">Download the film (MP4)</a>
+  </video>
+  <figcaption>
+    <h3><a href="nordic/">Nordic Skate Skiing</a> <span class="len">6:36</span></h3>
+    <p>Stance, edges and weight transfer, the V1 and V2 gears, then common mistakes, drills and a session plan.</p>
+    <p class="links"><a href="nordic/">Page</a> · <a href="video/nordic-skate-skiing.mp4">MP4</a></p>
+  </figcaption>
+</figure>
+
+<figure class="film">
+  <video controls playsinline preload="none" poster="video/alpine-skiing.jpg" aria-label="Alpine Skiing, 7 minutes 6 seconds, narrated, captions on screen">
+    <source src="video/alpine-skiing.mp4" type="video/mp4">
+    <a href="video/alpine-skiing.mp4">Download the film (MP4)</a>
+  </video>
+  <figcaption>
+    <h3><a href="alpine/">Alpine Skiing</a> <span class="len">7:06</span></h3>
+    <p>Technique, speed control and steeps for skiers who already link parallel turns on blue runs.</p>
+    <p class="links"><a href="alpine/">Page</a> · <a href="video/alpine-skiing.mp4">MP4</a></p>
+  </figcaption>
+</figure>
+
+<figure class="film">
+  <video controls playsinline preload="none" poster="video/ski-touring-and-mountaineering.jpg" aria-label="Ski Touring and Ski Mountaineering, 22 minutes 57 seconds, narrated, captions on screen">
+    <source src="video/ski-touring-and-mountaineering.mp4" type="video/mp4">
+    <a href="video/ski-touring-and-mountaineering.mp4">Download the film (MP4)</a>
+  </video>
+  <figcaption>
+    <h3><a href="mountaineering/">Ski Touring and Ski Mountaineering</a> <span class="len">22:57</span></h3>
+    <p>One backcountry day in order: plan, climb, steep snow, descent, rescue and practice, with an optional rope part.</p>
+    <p class="links"><a href="mountaineering/">Page</a> · <a href="video/ski-touring-and-mountaineering.mp4">MP4</a></p>
+  </figcaption>
+</figure>
+
+</div>
+```
+
+::: {.note}
+Stylized teaching films with a synthesized voice. A film is no substitute for a course.
+:::

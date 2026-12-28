@@ -1,0 +1,32 @@
+---
+title: "Ski Touring and Ski Mountaineering"
+description: "Technique and practice · 22:57"
+image: ../video/ski-touring-and-mountaineering.jpg
+body-classes: profile
+---
+
+```{=html}
+<figure class="film">
+  <video controls playsinline preload="metadata" poster="../video/ski-touring-and-mountaineering.jpg" aria-label="Ski Touring and Ski Mountaineering, 22 minutes 57 seconds, narrated, captions on screen">
+    <source src="../video/ski-touring-and-mountaineering.mp4" type="video/mp4">
+    <a href="../video/ski-touring-and-mountaineering.mp4">Download the film (MP4)</a>
+  </video>
+</figure>
+
+<p>For strong resort skiers heading into the backcountry. The film is complete at 16:47; the rope follows as an optional part.</p>
+
+<ul class="chapters">
+  <li><a href="#" data-t="0">0:00</a> <b>Intro</b> touring and mountaineering</li>
+  <li><a href="#" data-t="53">0:53</a> <b>Prepare</b> forecast, avalanche terrain, gear, layers, bindings, skins</li>
+  <li><a href="#" data-t="342">5:42</a> <b>Uphill</b> skinning, turns on the climb, firm snow, moving as a team</li>
+  <li><a href="#" data-t="558">9:18</a> <b>Steep snow</b> bootpacking, crampons, the ice axe</li>
+  <li><a href="#" data-t="685">11:25</a> <b>Downhill</b> the transition, wild snow, steep and narrow</li>
+  <li><a href="#" data-t="818">13:38</a> <b>Rescue</b> if the slope releases, companion rescue</li>
+  <li><a href="#" data-t="928">15:28</a> <b>Practice</b> four drills, the next tour</li>
+  <li><a href="#" data-t="1007">16:47</a> <b>The rope</b> (optional) anchors, knots, the device, rappel</li>
+</ul>
+
+<p class="links"><a href="../video/ski-touring-and-mountaineering.mp4">Direct link (MP4)</a> · <a href="../">All ski films</a></p>
+<p class="note">Not reviewed by a qualified guide. A film is no substitute for an avalanche or mountaineering course.</p>
+<script src="../chapters.js"></script>
+```

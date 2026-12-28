@@ -8,3 +8,4 @@ Built with [Quarto](https://quarto.org) (1.5). Sources live at the root; `quarto
 - `posts/` blog posts, one folder each
 - `theme.scss` and `styles.css` the look; `assets/` avatar and favicon
 - `dance/` the Dance Stage page, copied as-is
+- `ski/` the ski films: an index, one page per film, and the videos in `ski/video/` (each under GitHub's 100 MB file limit; `docs/ski/video/` is the same files, which git stores once)

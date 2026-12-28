@@ -37,6 +37,13 @@ The intuition behind the Riemann hypothesis, told with pictures.
 :::
 
 ::: {.project}
+### Ski Technique Films
+Three narrated ski lessons, Nordic, alpine and touring, with every frame drawn by software.
+
+[Watch](ski/)
+:::
+
+::: {.project}
 ### Pystachy
 A fast, compiled subset of Python built on LLVM.
 
