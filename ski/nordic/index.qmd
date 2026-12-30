@@ -1,13 +1,13 @@
 ---
 title: "Nordic Skate Skiing"
-description: "Technique, gears and practice · 6:36"
+description: "Technique, gears and practice · 6:39"
 image: ../video/nordic-skate-skiing.jpg
 body-classes: profile
 ---
 
 ```{=html}
 <figure class="film">
-  <video controls playsinline preload="metadata" poster="../video/nordic-skate-skiing.jpg" aria-label="Nordic Skate Skiing, 6 minutes 36 seconds, narrated, captions on screen">
+  <video controls playsinline preload="metadata" poster="../video/nordic-skate-skiing.jpg" aria-label="Nordic Skate Skiing, 6 minutes 39 seconds, narrated, captions on screen">
     <source src="../video/nordic-skate-skiing.mp4" type="video/mp4">
     <a href="../video/nordic-skate-skiing.mp4">Download the film (MP4)</a>
   </video>
